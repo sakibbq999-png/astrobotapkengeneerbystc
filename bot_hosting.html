@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Bot Hosting - {{ platform_name }}{% endblock %}
+{% block content %}
+<h2 class="brand-font glow-text mb-4">Telegram Bot Hosting</h2>
+<div class="card-3d p-4 mb-4">
+  <form method="post" action="{{ url_for('upload_bot_file') }}" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-5"><input type="file" name="bot_file" accept=".py,.js" class="form-control" required></div>
+    <div class="col-md-4"><input type="file" name="requirements_file" accept=".txt" class="form-control"></div>
+    <div class="col-md-3"><button type="submit" class="btn btn-neon w-100">Upload &amp; Start</button></div>
+  </form>
+</div>
+<div class="card-3d p-4">
+  <table class="table table-dark table-striped align-middle mb-0">
+    <thead><tr><th>File</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for f in files %}
+        <tr>
+          <td>{{ f.file_name }}</td>
+          <td>{{ f.file_type }}</td>
+          <td>{{ 'Running' if f.running else 'Stopped' }}</td>
+          <td class="d-flex gap-2">
+            <form method="post" action="{{ url_for('bot_action', action='start' if not f.running else 'stop', file_id=f.id) }}"><button class="btn btn-sm btn-outline-neon">{{ 'Start' if not f.running else 'Stop' }}</button></form>
+            <form method="post" action="{{ url_for('bot_action', action='delete', file_id=f.id) }}"><button class="btn btn-sm btn-danger">Delete</button></form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

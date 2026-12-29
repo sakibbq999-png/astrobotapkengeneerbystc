@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ platform_name }} {{ platform_subtitle }}{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <span class="badge badge-cyan brand-font px-3 py-2 mb-3">{{ brand_name }} • NEXT-GEN CLOUD</span>
+  <h1 class="display-4 fw-bold brand-font glow-text mb-2">{{ platform_name }}</h1>
+  <h4 class="brand-font text-white mb-4">{{ platform_subtitle }}</h4>
+  <p class="lead mx-auto mb-4" style="max-width: 720px; color: var(--text-muted);">
+    Deploy 24/7 Python (<code>.py</code>) &amp; Node.js (<code>.js</code>) Telegram bots with <code>requirements.txt</code> and engineer Android APKs from PHP/HTML links, HTML files, or ZIP archives.
+  </p>
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+    {% if current_user %}
+      <a href="{{ url_for('dashboard') }}" class="btn btn-neon btn-lg px-5">Open Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('register') }}" class="btn btn-neon btn-lg px-5">Launch Account</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-neon btn-lg px-4">Login</a>
+    {% endif %}
+  </div>
+</div>
+<div class="row g-4 my-4">
+  <div class="col-md-4"><div class="card-3d p-4 h-100"><div class="fs-2 glow-text mb-2"><i class="bi bi-robot"></i></div><h5 class="brand-font fw-bold text-white">Telegram Bot Host</h5><p class="small mb-0" style="color: var(--text-muted);">Upload <code>.py</code> or <code>.js</code> bot files with live logs.</p></div></div>
+  <div class="col-md-4"><div class="card-3d p-4 h-100"><div class="fs-2 glow-text mb-2"><i class="bi bi-android2"></i></div><h5 class="brand-font fw-bold text-white">APK Engineer</h5><p class="small mb-0" style="color: var(--text-muted);">Convert PHP/HTML URLs, HTML, or ZIP into APK.</p></div></div>
+  <div class="col-md-4"><div class="card-3d p-4 h-100"><div class="fs-2 glow-text mb-2"><i class="bi bi-shield-check"></i></div><h5 class="brand-font fw-bold text-white">Binance Auto-Verify</h5><p class="small mb-0" style="color: var(--text-muted);">Verify Binance Pay or deposit Order IDs automatically.</p></div></div>
+</div>
+<h2 class="brand-font glow-text text-center mt-5 mb-4">SUBSCRIPTION PLANS</h2>
+<div class="row g-4 justify-content-center">
+  {% for p in plans %}
+    <div class="col-md-4">
+      <div class="card-3d p-4 h-100 text-center d-flex flex-column">
+        <h4 class="brand-font fw-bold text-white">{{ p.name }}</h4>
+        <div class="display-5 fw-bold glow-text my-2">${{ "%.0f"|format(p.price_usdt) }} <small class="fs-6 text-white-50">USDT</small></div>
+        <p class="small" style="color: var(--text-muted);">{{ p.description }}</p>
+        <ul class="list-unstyled text-start small mx-auto mb-4">
+          <li class="mb-2"><i class="bi bi-check-circle glow-text me-2"></i>{{ p.apk_build_limit }} APK Builds</li>
+          <li class="mb-2"><i class="bi bi-check-circle glow-text me-2"></i>{{ p.bot_file_limit }} Hosted Bots</li>
+          <li><i class="bi bi-check-circle glow-text me-2"></i>{{ p.duration_days }} Days Validity</li>
+        </ul>
+        <a href="{{ url_for('plans') }}" class="btn btn-neon mt-auto">Select {{ p.name }}</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

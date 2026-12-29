@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}APK Builder - {{ platform_name }}{% endblock %}
+{% block content %}
+<h2 class="brand-font glow-text mb-4">APK Engineer</h2>
+<div class="card-3d p-4">
+  <form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6"><label class="form-label">App Name</label><input type="text" name="app_name" class="form-control" required></div>
+    <div class="col-md-6"><label class="form-label">Package Name</label><input type="text" name="package_name" class="form-control" placeholder="com.stccommunity.app"></div>
+    <div class="col-md-12"><label class="form-label">Website URL (PHP/HTML)</label><input type="url" name="website_url" class="form-control" placeholder="https://example.com"></div>
+    <div class="col-md-6"><label class="form-label">Source File (.html, .zip, .php)</label><input type="file" name="source_file" accept=".html,.htm,.zip,.php" class="form-control"></div>
+    <div class="col-md-6"><label class="form-label">Icon (.png, .jpg)</label><input type="file" name="icon_file" accept=".png,.jpg,.jpeg" class="form-control"></div>
+    <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="php_consent" value="yes" id="phpConsent"><label class="form-check-label" for="phpConsent">PHP Consent</label></div></div>
+    <div class="col-12"><button type="submit" class="btn btn-neon">Build APK</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Plans - {{ platform_name }}{% endblock %}
+{% block content %}
+<h2 class="brand-font glow-text mb-4">Plans &amp; Binance Verification</h2>
+<div class="row g-4 mb-4">
+  {% for p in plans %}
+    <div class="col-md-4"><div class="card-3d p-4 h-100">
+      <h4 class="text-white">{{ p.name }}</h4>
+      <div class="fs-3 glow-text fw-bold">{{ p.price_usdt }} USDT</div>
+      <p class="small text-white-50">{{ p.description }}</p>
+    </div></div>
+  {% endfor %}
+</div>
+<div class="card-3d p-4">
+  <h5 class="text-white mb-3">Verify Payment</h5>
+  <form method="post" action="{{ url_for('verify_plan_payment') }}" class="row g-3">
+    <div class="col-md-4"><select name="plan_id" class="form-select">{% for p in plans %}<option value="{{ p.id }}">{{ p.name }} ({{ p.price_usdt }} USDT)</option>{% endfor %}</select></div>
+    <div class="col-md-5"><input type="text" name="tx_id" class="form-control" placeholder="Binance Order ID / TxID" required></div>
+    <div class="col-md-3"><button type="submit" class="btn btn-neon w-100">Verify</button></div>
+  </form>
+</div>
+{% endblock %}

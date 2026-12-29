@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ platform_name }}{% endblock %}
+{% block content %}
+<h2 class="brand-font glow-text mb-4">Dashboard</h2>
+<div class="row g-4">
+  <div class="col-md-4"><div class="card-3d p-4"><div class="small text-white-50">Account</div><h4 class="text-white">{{ user['username'] }}</h4><div class="small">{{ reason }}</div></div></div>
+  <div class="col-md-4"><div class="card-3d p-4"><div class="small text-white-50">APK Builds Left</div><h4 class="glow-text">{{ user['apk_builds_left'] or 0 }}</h4></div></div>
+  <div class="col-md-4"><div class="card-3d p-4"><div class="small text-white-50">Hosted Bots</div><h4 class="glow-text">{{ bot_count }} / {{ user['bot_file_limit'] or 0 }}</h4></div></div>
+</div>
+{% endblock %}
