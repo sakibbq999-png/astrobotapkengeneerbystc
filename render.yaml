@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: astro-bot-host-apk-engineer-stc
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 300
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PLATFORM_NAME
+        value: ASTRO BOT HOST AND APK ENGINEER
+      - key: PLATFORM_SUBTITLE
+        value: BY STC
+      - key: BRAND_NAME
+        value: STC COMMUNITY
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BINANCE_PAY_ID
+        sync: false
+      - key: BINANCE_API_KEY
+        sync: false
+      - key: BINANCE_API_SECRET
+        sync: false
+      - key: APK_API_URL
+        value: https://api.apkcreatorx.cv/api/v1/build
